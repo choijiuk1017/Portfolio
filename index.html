@@ -1000,10 +1000,10 @@
   const introAiItems=[
   {
     "title": "EBON CROWN",
-    "role": "구조 검토 · 상태 복원 · 보스 BT",
-    "copy": "책임 분리·풀링 구조를 검토하고 상태 복원·목록 누락·보스 행동 오류를 분석했습니다.",
+    "role": "에이전트 활용 · 구조 검토 · 오류 분석",
+    "copy": "Codex 에이전트와 저장·맵 전환을 수정하고, 환경 메시 LOD 작업을 일괄 처리했습니다.",
     "scope": "1인 개발 · 게임플레이 구현",
-    "method": "기존 코드와 설계 의도를 제공하고, AI의 구조 리뷰를 리팩토링 판단에 활용했습니다."
+    "method": "시연 중 발견한 증상과 원하는 동작을 전달하고, 에이전트가 코드·로그 조사부터 수정과 빌드까지 수행하도록 작업 범위를 정했습니다."
   },
   {
     "title": "PROJECT_SMILE",
@@ -2062,6 +2062,27 @@ Projectile --> Collider : collision query`]
   const projectAiWorkflow={
   "EBON CROWN": [
     {
+      "kind": "agent",
+      "title": "시연 동선을 점검하고 저장 시점 수정",
+      "problem": "타이틀부터 화톳불 이동, 보스전, 재시작까지 점검하도록 맡기고, 발견한 문제 중 성장 확정과 일반 보스 처치 기록의 저장을 수정 범위로 정했습니다.",
+      "solution": "Codex 에이전트가 C++ 흐름과 최근 플레이 로그를 검토해 화톳불에 앉을 때만 저장되고 성장 확정이나 일반 보스 보상 지급 직후에는 저장되지 않는 경로를 찾았습니다. 성장과 재화, 보스 처치 기록을 해당 시점에 저장하되 이어하기 위치는 마지막 저장 지점을 유지하도록 수정했습니다.",
+      "result": "UE 5.5 에디터 빌드가 통과했습니다. 게임을 종료한 뒤 다시 실행해 진행 상태가 복원되는지는 추가 확인이 필요합니다."
+    },
+    {
+      "kind": "agent",
+      "title": "로딩 로그를 근거로 캠프에서 던전 2로 넘어가는 흐름 수정",
+      "problem": "캠프에서 던전 2로 빠르게 이동하면 지형이 검게 보이는 화면을 공유하고, 로딩 완료 표시와 실제 맵 진입이 어떻게 연결되는지 점검하도록 요청했습니다.",
+      "solution": "Codex 에이전트가 로그에서 에셋 1,180개 중 819개가 남은 시점에 맵 이동이 시작된 기록을 찾았습니다. 목적지 에셋의 사전 로딩을 기다리도록 전환 순서를 바꾸고, 이후 로그에서는 사전 로딩과 맵 진입을 별도로 확인했습니다.",
+      "result": "이후 플레이 로그에서 에셋 사전 로딩 9.16초와 맵 진입 0.15초를 확인했습니다. 지형이 어둡게 보이는 현상은 조명 설정을 별도로 비교해야 하는 문제로 남았습니다."
+    },
+    {
+      "kind": "agent",
+      "title": "환경 메시 200개의 LOD 일괄 적용",
+      "problem": "전시 준비 과정에서 환경 메시의 LOD 작업을 에이전트에 맡겼습니다. 작업 범위는 환경 메시였고 무기와 이펙트용 메시는 제외했습니다.",
+      "solution": "Codex 에이전트가 환경 메시별 LOD를 4단계로 설정하고 에셋을 일괄 저장했습니다. 작업 보고서에서 대상과 저장 결과를 확인할 수 있도록 정리했습니다.",
+      "result": "환경 메시 200개에 설정이 저장된 것을 확인했습니다. 이 수치는 에셋 작업 범위이며, 프레임 개선 폭은 별도 측정이 필요합니다."
+    },
+    {
       "title": "플레이어 컴포넌트 분리 — 책임과 의존성 검토",
       "problem": "전투·인벤토리·스태미나·UI가 PlayerCharacter에 집중된 기존 구조를 바탕으로 기능별 책임을 나누는 리팩토링을 진행했습니다.",
       "solution": "기존 코드와 분리 방향을 제시하고, 기능 경계와 참조 관계에 대한 검토를 맡겼습니다. 컴포넌트를 늘렸을 때 생기는 관리 비용과 결합 관계도 함께 비교했습니다.",
@@ -2184,9 +2205,9 @@ Projectile --> Collider : collision query`]
       const section=document.createElement('section');section.className='ai-workflow-case';
       const heading=document.createElement('div');heading.className='ai-workflow-case-heading';
       const number=document.createElement('span');number.className='ai-workflow-case-number';number.textContent=String(index+1).padStart(2,'0');
-      const headingText=document.createElement('div');headingText.className='ai-workflow-heading-text';const category=document.createElement('span');category.className='ai-workflow-case-category';category.textContent=item.kind==='asset'?'3D 에셋 제작':item.kind==='error'?'오류 분석':'설계·코드 검토';const titleElement=document.createElement('h3');titleElement.textContent=item.title;headingText.append(category,titleElement);heading.append(number,headingText);
+      const headingText=document.createElement('div');headingText.className='ai-workflow-heading-text';const category=document.createElement('span');category.className='ai-workflow-case-category';category.textContent=item.kind==='agent'?'Codex 에이전트 활용':item.kind==='asset'?'3D 에셋 제작':item.kind==='error'?'오류 분석':'설계·코드 검토';const titleElement=document.createElement('h3');titleElement.textContent=item.title;headingText.append(category,titleElement);heading.append(number,headingText);
       const list=document.createElement('dl');
-      const labels=item.kind==='error'?['발생 현상·근거','AI에 맡긴 분석','직접 확인·판단']:['직접 구성한 내용','AI에 맡긴 작업','판단·검토 기준'];
+      const labels=item.kind==='agent'?['요청·작업 범위','에이전트가 수행한 작업','검증 결과']:item.kind==='error'?['발생 현상·근거','AI에 맡긴 분석','직접 확인·판단']:['직접 구성한 내용','AI에 맡긴 작업','판단·검토 기준'];
       const rows=item.kind==='asset'?[['제작 내용',item.problem],['AI 활용 범위',item.solution]]:[[labels[0],item.problem],[labels[1],item.solution],[labels[2],item.result]];
       for(const [label,value] of rows){
         const row=document.createElement('div'),term=document.createElement('dt'),description=document.createElement('dd');term.textContent=label;description.textContent=value;row.append(term,description);list.append(row);
