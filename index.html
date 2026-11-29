@@ -801,7 +801,7 @@
       <span class="overview-project"><img src="assets/tank-blitz/tank-scene.webp" alt="" loading="lazy"><span><strong>TANK BLITZ</strong><small>DirectX 11 그래픽스</small></span></span>
     </div></a>
   </aside>`);
-  document.querySelector('.overview-signature').insertAdjacentHTML('beforeend','<div class="intro-reel"><video src="assets/ebon-crown/nov-2026/intro-reel.mp4" autoplay muted loop playsinline webkit-playsinline controls preload="auto" poster="assets/ebon-crown/nov-2026/final-boss.webp" aria-label="게임 프로젝트 하이라이트 영상"></video><span class="intro-reel-label">GAMEPLAY HIGHLIGHTS</span><button class="intro-reel-play" type="button" aria-label="하이라이트 영상 재생">▶</button></div>');
+  document.querySelector('.overview-signature').insertAdjacentHTML('beforeend','<div class="intro-reel"><video src="assets/intro-project-reel-v4.mp4" autoplay muted loop playsinline webkit-playsinline controls preload="auto" poster="assets/ebon-crown/nov-2026/title.webp" aria-label="게임 프로젝트 6편 하이라이트 영상"></video><span class="intro-reel-label">GAMEPLAY HIGHLIGHTS</span><button class="intro-reel-play" type="button" aria-label="하이라이트 영상 재생">▶</button></div>');
   const introVideo=document.querySelector('.intro-reel video');
   const introPlayButton=document.querySelector('.intro-reel-play');
   introVideo.defaultMuted=true;
@@ -1985,7 +1985,7 @@ Projectile --> Collider : collision query`]
   const ebonScenes=[
   {
     "label": "3분 게임플레이 영상",
-    "src": "assets/ebon-crown/nov-2026/portfolio.mp4",
+    "src": "assets/ebon-crown/nov-2026/portfolio-web.mp4",
     "poster": "assets/ebon-crown/nov-2026/final-boss.webp",
     "type": "video",
     "manualPlay": true
@@ -2402,7 +2402,7 @@ Projectile --> Collider : collision query`]
         const scene=detailContent.scenes[index];stageVideo.pause();
         if(scene.type==='video'){
           stageImage.hidden=true;stageVideo.poster=scene.poster;stageVideo.hidden=false;videoCaption.hidden=false;
-          stageVideo.preload=scene.manualPlay?'none':'auto';
+          stageVideo.preload='metadata';
           stageVideo.muted=!scene.manualPlay;
           stageVideo.loop=!scene.manualPlay;
           videoCaption.textContent=scene.manualPlay?'3분 게임플레이':'GAMEPLAY HIGHLIGHTS';
